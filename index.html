@@ -1,0 +1,1543 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembelajaran Teks Berita</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    .font-heading {
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+    .font-body {
+      font-family: 'Inter', Arial, sans-serif;
+    }
+    .card-hover {
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    .tab-active {
+      border-bottom: 4px solid currentColor;
+      font-weight: 600;
+    }
+    .fade-in {
+      animation: fadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .bounce-in {
+      animation: bounceIn 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.8); }
+      50% { transform: scale(1.05); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .icon-bounce {
+      display: inline-block;
+      animation: iconBounce 2s infinite;
+    }
+    @keyframes iconBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .gradient-text {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .card-shadow {
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    }
+    .badge-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .progress-bar {
+      height: 8px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(0,0,0,0.1);
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 10px;
+      transition: width 0.5s ease;
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full font-body">
+  <div id="app-wrapper" class="h-full w-full overflow-auto"><!-- Header -->
+   <header class="py-6 px-4 text-center bounce-in" id="header-section">
+    <div class="max-w-4xl mx-auto">
+     <div class="text-4xl mb-3 icon-bounce">
+      📰
+     </div>
+     <h1 id="main-title" class="font-heading text-3xl font-bold mb-2">Teks Berita</h1>
+     <p id="subtitle" class="text-base opacity-90 font-medium">Materi Pembelajaran Bahasa Indonesia</p>
+    </div>
+   </header><!-- Navigation Tabs -->
+   <nav class="px-3 mb-4 sticky top-0 z-10" style="background: inherit; backdrop-filter: blur(10px);">
+    <div class="max-w-5xl mx-auto">
+     <div class="flex gap-2 overflow-x-auto pb-2" style="scrollbar-width: thin; -webkit-overflow-scrolling: touch;"><button onclick="showSection('pengertian')" id="tab-pengertian" class="tab-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all tab-active whitespace-nowrap flex items-center gap-1 card-shadow"> <span>💡</span> Pengertian </button> <button onclick="showSection('tujuan')" id="tab-tujuan" class="tab-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all opacity-70 whitespace-nowrap flex items-center gap-1"> <span>🎯</span> Tujuan </button> <button onclick="showSection('unsur')" id="tab-unsur" class="tab-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all opacity-70 whitespace-nowrap flex items-center gap-1"> <span>🔍</span> Unsur 5W+1H </button> <button onclick="showSection('struktur')" id="tab-struktur" class="tab-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all opacity-70 whitespace-nowrap flex items-center gap-1"> <span>📋</span> Struktur </button> <button onclick="showSection('kaidah')" id="tab-kaidah" class="tab-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all opacity-70 whitespace-nowrap flex items-center gap-1"> <span>📝</span> Kaidah </button> <button onclick="showSection('langkah')" id="tab-langkah" class="tab-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all opacity-70 whitespace-nowrap flex items-center gap-1"> <span>✍️</span> Langkah Menulis </button> <button onclick="showSection('contoh')" id="tab-contoh" class="tab-btn px-3 py-2 rounded-lg text-sm font-semibold transition-all opacity-70 whitespace-nowrap flex items-center gap-1"> <span>📄</span> Contoh </button>
+     </div>
+    </div>
+   </nav><!-- Main Content -->
+   <main class="px-4 pb-8">
+    <div class="max-w-4xl mx-auto"><!-- Pengertian Section -->
+     <section id="section-pengertian" class="content-section fade-in">
+      <div class="rounded-xl p-5 shadow-lg card-section mb-4 card-shadow">
+       <h2 class="font-heading text-xl font-bold mb-4 flex items-center gap-2"><span class="text-2xl">🤔</span> Apa itu Teks Berita?</h2>
+       <div class="space-y-3 text-sm leading-relaxed">
+        <p><strong>Teks berita</strong> merupakan sebuah teks yang berisi peristiwa yang bersifat <span class="highlight-text font-semibold px-2 py-1 rounded-lg">faktual</span> dan <span class="highlight-text font-semibold px-2 py-1 rounded-lg">aktual</span> yang disampaikan kepada khalayak umum atau masyarakat.</p>
+       </div>
+      </div>
+      <div class="space-y-4">
+       <div class="rounded-xl p-5 shadow-lg card-hover feature-card card-shadow">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 icon-circle text-2xl">
+         ✅
+        </div>
+        <h3 class="font-heading text-lg font-bold mb-2">Faktual</h3>
+        <p class="opacity-80 text-sm leading-relaxed">Berdasarkan fakta dan kenyataan yang benar-benar terjadi, bukan opini atau karangan.</p>
+       </div>
+       <div class="rounded-xl p-5 shadow-lg card-hover feature-card card-shadow">
+        <div class="w-12 h-12 rounded-xl flex items-center justify-center mb-4 icon-circle text-2xl">
+         ⚡
+        </div>
+        <h3 class="font-heading text-lg font-bold mb-2">Aktual</h3>
+        <p class="opacity-80 text-sm leading-relaxed">Peristiwa yang baru saja terjadi atau sedang hangat dibicarakan masyarakat.</p>
+       </div>
+      </div>
+     </section><!-- Tujuan Section -->
+     <section id="section-tujuan" class="content-section hidden fade-in">
+      <div class="rounded-xl p-5 shadow-lg card-section mb-4">
+       <h2 class="font-heading text-xl font-bold mb-4">Tujuan Teks Berita</h2>
+       <p class="text-sm mb-4 opacity-90">Teks berita memiliki beberapa tujuan penting dalam menyampaikan informasi kepada masyarakat:</p>
+      </div>
+      <div class="space-y-3">
+       <div class="rounded-lg p-4 shadow-md card-hover feature-card flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 number-circle font-bold text-sm">
+         1
+        </div>
+        <div>
+         <h3 class="font-heading text-base font-bold mb-1">Menyampaikan Informasi Faktual dan Aktual</h3>
+         <p class="opacity-80 text-sm">Memberikan informasi yang benar dan terkini kepada masyarakat.</p>
+        </div>
+       </div>
+       <div class="rounded-lg p-4 shadow-md card-hover feature-card flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 number-circle font-bold text-sm">
+         2
+        </div>
+        <div>
+         <h3 class="font-heading text-base font-bold mb-1">Menginformasikan Peristiwa Penting</h3>
+         <p class="opacity-80 text-sm">Membuat masyarakat mengetahui kejadian-kejadian penting yang terjadi.</p>
+        </div>
+       </div>
+       <div class="rounded-lg p-4 shadow-md card-hover feature-card flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 number-circle font-bold text-sm">
+         3
+        </div>
+        <div>
+         <h3 class="font-heading text-base font-bold mb-1">Menambah Wawasan</h3>
+         <p class="opacity-80 text-sm">Memperluas pengetahuan pembaca tentang berbagai hal.</p>
+        </div>
+       </div>
+       <div class="rounded-lg p-4 shadow-md card-hover feature-card flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 number-circle font-bold text-sm">
+         4
+        </div>
+        <div>
+         <h3 class="font-heading text-base font-bold mb-1">Sarana Komunikasi Publik</h3>
+         <p class="opacity-80 text-sm">Menjadi jembatan komunikasi antara berbagai pihak di masyarakat.</p>
+        </div>
+       </div>
+       <div class="rounded-lg p-4 shadow-md card-hover feature-card flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 number-circle font-bold text-sm">
+         5
+        </div>
+        <div>
+         <h3 class="font-heading text-base font-bold mb-1">Membentuk Opini Berdasarkan Fakta</h3>
+         <p class="opacity-80 text-sm">Membantu masyarakat membentuk pendapat yang didasari data dan fakta.</p>
+        </div>
+       </div>
+       <div class="rounded-lg p-4 shadow-md card-hover feature-card flex items-start gap-3">
+        <div class="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 number-circle font-bold text-sm">
+         6
+        </div>
+        <div>
+         <h3 class="font-heading text-base font-bold mb-1">Menumbuhkan Sikap Kritis</h3>
+         <p class="opacity-80 text-sm">Mendorong masyarakat untuk berpikir kritis terhadap berbagai kejadian.</p>
+        </div>
+       </div>
+      </div>
+     </section><!-- Unsur 5W+1H Section -->
+     <section id="section-unsur" class="content-section hidden fade-in">
+      <div class="rounded-2xl p-8 shadow-lg card-section mb-6">
+       <h2 class="font-heading text-2xl font-bold mb-4">Unsur-Unsur Teks Berita</h2>
+       <p class="text-lg opacity-90 mb-4">Teks berita memiliki enam unsur yang membangunnya, terdiri dari <strong>what</strong> (apa), <strong>when</strong> (kapan), <strong>where</strong> (di mana), <strong>why</strong> (mengapa), <strong>who</strong> (siapa), dan <strong>how</strong> (bagaimana) atau yang biasa disingkat <strong>5W + 1H</strong>.</p>
+       <p class="text-lg opacity-90">Unsur 5W+1H dalam teks berita bertujuan untuk <strong>memudahkan penerimaan berita</strong> yang akan disampaikan kepada masyarakat.</p>
+      </div><!-- Tabel Contoh -->
+      <div class="rounded-2xl p-8 shadow-lg card-section mb-6">
+       <h3 class="font-heading text-xl font-bold mb-4">Contoh Penggunaan Unsur 5W+1H dalam Berita</h3>
+       <p class="text-sm opacity-80 mb-4">Berikut contoh penerapan unsur 5W+1H dalam sebuah berita kebakaran:</p>
+       <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+         <thead>
+          <tr class="border-b-2 table-header-row">
+           <th class="py-3 px-4 font-bold">Unsur</th>
+           <th class="py-3 px-4 font-bold">Pertanyaan</th>
+           <th class="py-3 px-4 font-bold">Contoh Jawaban</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4"><strong>What (apa)</strong></td>
+           <td class="py-3 px-4">Apa yang terjadi?</td>
+           <td class="py-3 px-4">Terjadi kebakaran di sebuah rumah warga.</td>
+          </tr>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4"><strong>Who (siapa)</strong></td>
+           <td class="py-3 px-4">Siapa yang terlibat?</td>
+           <td class="py-3 px-4">Kebakaran menimpa rumah milik Pak Budi.</td>
+          </tr>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4"><strong>Where (di mana)</strong></td>
+           <td class="py-3 px-4">Di mana peristiwa terjadi?</td>
+           <td class="py-3 px-4">Kebakaran terjadi di Jalan Mawar, Jakarta.</td>
+          </tr>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4"><strong>When (kapan)</strong></td>
+           <td class="py-3 px-4">Kapan peristiwa terjadi?</td>
+           <td class="py-3 px-4">Kejadian berlangsung pada Minggu malam pukul 23:00 WIB.</td>
+          </tr>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4"><strong>Why (mengapa)</strong></td>
+           <td class="py-3 px-4">Mengapa peristiwa terjadi?</td>
+           <td class="py-3 px-4">Kebakaran diduga akibat korsleting listrik pada ruang dapur.</td>
+          </tr>
+          <tr class="table-row">
+           <td class="py-3 px-4"><strong>How (bagaimana)</strong></td>
+           <td class="py-3 px-4">Bagaimana proses kejadiannya?</td>
+           <td class="py-3 px-4">Api dengan cepat membesar, namun berhasil dipadamkan oleh petugas pemadam kebakaran dalam waktu 40 menit.</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div>
+      <div class="grid grid-cols-1 gap-3">
+       <div class="rounded-lg p-4 shadow-md card-hover unsur-card cursor-pointer" onclick="toggleUnsur(this, 'what')">
+        <div class="text-center">
+         <div class="text-2xl font-heading font-bold mb-1 unsur-letter">
+          W
+         </div>
+         <h3 class="font-bold text-base mb-1">What (Apa)</h3>
+         <p class="text-xs opacity-70">Apa yang terjadi?</p>
+        </div>
+        <div class="unsur-detail hidden mt-3 pt-3 border-t text-xs leading-relaxed">
+         <p class="mb-2">Unsur ini untuk menerangkan <strong>apa informasi yang disampaikan</strong>. Di unsur ini pertanyaan diawali dengan <em>What</em> atau <em>Apa</em>.</p>
+         <p class="opacity-70 italic">Contoh: "Apa yang terjadi?"</p>
+        </div>
+       </div>
+       <div class="rounded-lg p-4 shadow-md card-hover unsur-card cursor-pointer" onclick="toggleUnsur(this, 'where')">
+        <div class="text-center">
+         <div class="text-2xl font-heading font-bold mb-1 unsur-letter">
+          W
+         </div>
+         <h3 class="font-bold text-base mb-1">Where (Di Mana)</h3>
+         <p class="text-xs opacity-70">Di mana terjadi?</p>
+        </div>
+        <div class="unsur-detail hidden mt-3 pt-3 border-t text-xs leading-relaxed">
+         <p class="mb-2">Unsur ini menerangkan <strong>lokasi kejadian peristiwa</strong> di mana atau lokasi yang berkaitan dengan peristiwa yang terjadi. Di unsur ini pertanyaan diawali dengan <em>Where</em> atau <em>Di mana</em>.</p>
+         <p class="opacity-70 italic">Contoh: "Di mana titik gempanya?"</p>
+        </div>
+       </div>
+       <div class="rounded-lg p-4 shadow-md card-hover unsur-card cursor-pointer" onclick="toggleUnsur(this, 'when')">
+        <div class="text-center">
+         <div class="text-2xl font-heading font-bold mb-1 unsur-letter">
+          W
+         </div>
+         <h3 class="font-bold text-base mb-1">When (Kapan)</h3>
+         <p class="text-xs opacity-70">Kapan terjadi?</p>
+        </div>
+        <div class="unsur-detail hidden mt-3 pt-3 border-t text-xs leading-relaxed">
+         <p class="mb-2">Unsur ini menerangkan informasi <strong>kapan peristiwa itu terjadi</strong> dan menambahkan kronologis. Di unsur ini pertanyaan diawali dengan <em>When</em> atau <em>Kapan</em>.</p>
+         <p class="opacity-70 italic">Contoh: "Kapan terjadinya bencana longsor di desa Konoha?"</p>
+        </div>
+       </div>
+       <div class="rounded-lg p-4 shadow-md card-hover unsur-card cursor-pointer" onclick="toggleUnsur(this, 'who')">
+        <div class="text-center">
+         <div class="text-2xl font-heading font-bold mb-1 unsur-letter">
+          W
+         </div>
+         <h3 class="font-bold text-base mb-1">Who (Siapa)</h3>
+         <p class="text-xs opacity-70">Siapa yang terlibat?</p>
+        </div>
+        <div class="unsur-detail hidden mt-3 pt-3 border-t text-xs leading-relaxed">
+         <p class="mb-2">Unsur ini menerangkan <strong>siapa individu atau kelompok yang terlibat</strong> dalam peristiwa tersebut. Di unsur ini pertanyaan diawali dengan <em>Who</em> atau <em>Siapa</em>.</p>
+         <p class="opacity-70 italic">Contoh: "Siapa pelaku pencopetan di angkot?"</p>
+        </div>
+       </div>
+       <div class="rounded-lg p-4 shadow-md card-hover unsur-card cursor-pointer" onclick="toggleUnsur(this, 'why')">
+        <div class="text-center">
+         <div class="text-2xl font-heading font-bold mb-1 unsur-letter">
+          W
+         </div>
+         <h3 class="font-bold text-base mb-1">Why (Mengapa)</h3>
+         <p class="text-xs opacity-70">Mengapa terjadi?</p>
+        </div>
+        <div class="unsur-detail hidden mt-3 pt-3 border-t text-xs leading-relaxed">
+         <p class="mb-2">Unsur ini menerangkan <strong>alasan atau penyebab</strong> suatu peristiwa dapat terjadi. Di unsur ini pertanyaan diawali dengan <em>Why</em> atau <em>Mengapa</em>.</p>
+         <p class="opacity-70 italic">Contoh: "Mengapa banjir dapat terjadi di Cimahi?"</p>
+        </div>
+       </div>
+       <div class="rounded-lg p-4 shadow-md card-hover unsur-card cursor-pointer" onclick="toggleUnsur(this, 'how')">
+        <div class="text-center">
+         <div class="text-2xl font-heading font-bold mb-1 unsur-letter">
+          H
+         </div>
+         <h3 class="font-bold text-base mb-1">How (Bagaimana)</h3>
+         <p class="text-xs opacity-70">Bagaimana prosesnya?</p>
+        </div>
+        <div class="unsur-detail hidden mt-3 pt-3 border-t text-xs leading-relaxed">
+         <p class="mb-2">Unsur ini menerangkan <strong>bagaimana proses</strong> suatu peristiwa itu dapat terjadi. Di unsur ini pertanyaan diawali dengan <em>How</em> atau <em>Bagaimana</em>.</p>
+         <p class="opacity-70 italic">Contoh: "Bagaimana kronologi jebolnya tanggul sungai Cikosewar?"</p>
+        </div>
+       </div>
+      </div>
+      <p class="text-center mt-4 opacity-70 text-xs">Klik setiap kartu untuk melihat penjelasan dan contoh pertanyaan</p>
+     </section><!-- Struktur Section -->
+     <section id="section-struktur" class="content-section hidden fade-in">
+      <div class="rounded-2xl p-8 shadow-lg card-section mb-6">
+       <h2 class="font-heading text-2xl font-bold mb-4">Struktur Teks Berita</h2>
+       <p class="text-lg opacity-90 mb-4">Struktur teks berita berperan penting dalam menyatukan unsur-unsur berita agar menjadi satu kesatuan yang utuh. Tujuan berita adalah menyampaikan informasi kepada masyarakat.</p>
+       <p class="text-lg opacity-90">Oleh karena itu, diperlukan <strong>struktur yang sistematis dan lengkap</strong> agar informasi tersampaikan dengan jelas dan mudah dipahami oleh pembaca.</p>
+      </div>
+      <div class="space-y-4"><!-- Judul Berita -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 struktur-icon">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+          </svg>
+         </div>
+         <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2"><span class="text-2xl font-bold struktur-number">1</span>
+           <h3 class="font-heading text-xl font-bold">Judul Berita</h3>
+          </div>
+          <p class="opacity-80 leading-relaxed">Judul berita merupakan <strong>ringkasan atau rangkuman isi berita secara singkat</strong> dalam beberapa kata, tetapi tetap disampaikan dengan cara yang <strong>menarik</strong>.</p>
+         </div>
+        </div>
+       </div><!-- Teras Berita -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 struktur-icon">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+         </div>
+         <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2"><span class="text-2xl font-bold struktur-number">2</span>
+           <h3 class="font-heading text-xl font-bold">Teras Berita (Lead)</h3>
+          </div>
+          <p class="opacity-80 leading-relaxed mb-3">Teras berita disajikan pada <strong>bagian awal berita</strong> sebagai bagian penting yang memuat unsur <strong>5W+1H</strong> (apa, di mana, kapan, siapa, mengapa, dan bagaimana).</p>
+          <div class="rounded-lg p-4 lead-info">
+           <p class="text-sm"><strong>Minimal mencakup:</strong> unsur utama (apa, di mana, kapan, siapa), sedangkan unsur lainnya dipaparkan lebih lanjut dalam isi berita.</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Tubuh Berita -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 struktur-icon">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+          </svg>
+         </div>
+         <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2"><span class="text-2xl font-bold struktur-number">3</span>
+           <h3 class="font-heading text-xl font-bold">Tubuh Berita (Body)</h3>
+          </div>
+          <p class="opacity-80 leading-relaxed">Tubuh berita disajikan pada <strong>bagian tengah berita</strong> sebagai lanjutan dari isi berita yang menjelaskan <strong>terjadinya peristiwa (why)</strong> dan <strong>bagaimana peristiwa terjadi (how)</strong>.</p>
+         </div>
+        </div>
+       </div><!-- Ekor Berita -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 struktur-icon">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+         </div>
+         <div class="flex-1">
+          <div class="flex items-center gap-2 mb-2"><span class="text-2xl font-bold struktur-number">4</span>
+           <h3 class="font-heading text-xl font-bold">Ekor Berita (Leg)</h3>
+          </div>
+          <p class="opacity-80 leading-relaxed mb-3">Ekor berita disajikan pada <strong>bagian akhir berita</strong> sebagai penutup yang berisi <strong>kesimpulan</strong>.</p>
+          <div class="rounded-lg p-4 lead-info">
+           <p class="text-sm opacity-75">💡 <em>Bagian ini tidak terlalu penting dan jika dihilangkan, tidak akan memengaruhi inti atau pokok pembahasan berita.</em></p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Visual Diagram -->
+      <div class="rounded-2xl p-8 shadow-lg card-section mt-6">
+       <h3 class="font-heading text-xl font-bold mb-6 text-center">Diagram Struktur Teks Berita</h3>
+       <div class="max-w-2xl mx-auto">
+        <div class="space-y-3">
+         <div class="rounded-lg p-4 text-center diagram-box-1">
+          <p class="font-bold text-lg">📰 Judul Berita</p>
+          <p class="text-sm opacity-75 mt-1">Ringkasan singkat &amp; menarik</p>
+         </div>
+         <div class="flex justify-center">
+          <div class="w-0.5 h-6 diagram-arrow"></div>
+         </div>
+         <div class="rounded-lg p-4 text-center diagram-box-2">
+          <p class="font-bold text-lg">📰 Teras Berita (Lead)</p>
+          <p class="text-sm opacity-75 mt-1">Unsur 5W+1H (minimal apa, siapa, kapan, di mana)</p>
+         </div>
+         <div class="flex justify-center">
+          <div class="w-0.5 h-6 diagram-arrow"></div>
+         </div>
+         <div class="rounded-lg p-4 text-center diagram-box-3">
+          <p class="font-bold text-lg">📝 Tubuh Berita (Body)</p>
+          <p class="text-sm opacity-75 mt-1">Penjelasan mengapa &amp; bagaimana</p>
+         </div>
+         <div class="flex justify-center">
+          <div class="w-0.5 h-6 diagram-arrow"></div>
+         </div>
+         <div class="rounded-lg p-4 text-center diagram-box-4">
+          <p class="font-bold text-lg">✅ Ekor Berita (Leg)</p>
+          <p class="text-sm opacity-75 mt-1">Kesimpulan (opsional)</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Contoh Struktur Berita -->
+      <div class="rounded-2xl p-8 shadow-lg card-section mt-6">
+       <h3 class="font-heading text-xl font-bold mb-4">Contoh Struktur Teks Berita</h3>
+       <p class="text-sm opacity-80 mb-4">Berikut contoh penerapan struktur berita dalam artikel nyata tentang manfaat pepaya:</p>
+       <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+         <thead>
+          <tr class="border-b-2 table-header-row">
+           <th class="py-3 px-4 font-bold" style="width: 20%;">Bagian Berita</th>
+           <th class="py-3 px-4 font-bold">Isi Berita</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4 align-top"><strong>Judul Berita</strong></td>
+           <td class="py-3 px-4">Sarapan pepaya setiap hari? Ini 7 manfaat yang bakal kamu rasakan</td>
+          </tr>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4 align-top"><strong>Teras Berita (Lead)</strong></td>
+           <td class="py-3 px-4">Jakarta - Pepaya jadi salah satu buah populer untuk menu sarapan. Di balik tekstur dan rasa manisnya yang lembut, rutin sarapan pepaya bisa membawa manfaat sehat ini. Pepaya sudah lama dikenal sebagai buah tropis yang murah, segar, dan mudah ditemukan di mana saja. Rasanya yang manis, teksturnya lembut, dan kandungan nutrisinya yang melimpah membuat pepaya jadi pilihan ideal untuk mengawali hari. Menurut Departemen Pertanian Amerika Serikat (USDA), per 100 gram pepaya menawarkan 40-60 kalori, 88 g air, 10,82 g karbohidrat, 1,70 g serat makanan, 0,47 g protein, dan 0,26 g lemak total.</td>
+          </tr>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4 align-top"><strong>Tubuh Berita (Body)</strong></td>
+           <td class="py-3 px-4"><p class="mb-3">Berikut 7 manfaat rutin sarapan pepaya, seperti dikutip dari Times of India (29/11/2025):</p><p class="mb-2"><strong>1. Melancarkan Pencernaan</strong><br>
+             Salah satu keunggulan pepaya adalah kandungan enzim papain yang membantu memecah protein sehingga pencernaan bekerja lebih efisien. Pepaya juga tinggi serat dan mengandung banyak air, sehingga dapat mengurangi risiko sembelit serta membuat proses buang air besar lebih teratur. Bagi yang sering mengalami perut begah atau kembung, sarapan pepaya sangat membantu mengurangi ketidaknyamanan tersebut.</p><p class="mb-2"><strong>2. Kulit Lebih Cerah dan Sehat</strong><br>
+             Pepaya merupakan sumber vitamin C. Kombinasi antioksidan ini dapat melawan radikal bebas, melindungi kulit dari kerusakan akibat sinar matahari, dan mendukung regenerasi kulit. Konsumsi rutin bisa membuat kulit tampak lebih cerah, lembap, dan membantu mengurangi tanda penuaan seperti garis halus.</p><p class="mb-2"><strong>3. Mendukung Penurunan Berat Badan</strong><br>
+             Pepaya rendah kalori namun tinggi serat, cocok jadi santapan mereka yang ingin menjaga atau menurunkan berat badan. Serat membantu menahan rasa lapar lebih lama, sehingga mengurangi keinginan untuk ngemil setelah sarapan. Selain itu, pepaya juga membantu menjaga kadar gula darah tetap stabil karena tidak menyebabkan lonjakan gula yang drastis.</p><p class="mb-2"><strong>4. Menyehatkan Jantung</strong><br>
+             Kandungan potasium, vitamin C, serat, dan antioksidan dalam pepaya turut mendukung kesehatan jantung. Potasium membantu mengontrol tekanan darah, sementara serat dapat mengurangi kadar kolesterol jahat. Antioksidannya juga bermanfaat untuk menekan peradangan yang bisa memicu penyakit jantung dalam jangka panjang.</p><p class="mb-2"><strong>5. Meningkatkan Imunitas Tubuh</strong><br>
+             Satu mangkuk pepaya mengandung vitamin C dalam jumlah tinggi yang berperan penting untuk memperkuat sistem imun. Selain itu, pepaya memiliki sifat antimikroba yang membantu tubuh melawan infeksi. Mengonsumsi pepaya secara rutin bisa membuat tubuh lebih tahan terhadap penyakit, terutama saat musim pancaroba.</p><p class="mb-2"><strong>6. Mengurangi Peradangan dalam Tubuh</strong><br>
+             Papain, chymopapain, dan karotenoid yang ada dalam pepaya memiliki sifat antiinflamasi. Jika sering mengalami nyeri sendi, pegal, atau kondisi peradangan lain, sarapan pepaya dapat membantu meredakannya secara alami. Inilah alasan pepaya sering direkomendasikan dalam pola makan antiinflamasi.</p><p><strong>7. Mencegah Kanker</strong><br>
+             Menurut sebuah studi yang dimuat National Library of Medicine's, biji pepaya (Carica papaya Linn) menawarkan sifat antikanker yang dapat menyembuhkan berbagai jenis kanker, seperti kanker hati dan prostat.</p></td>
+          </tr>
+          <tr class="table-row">
+           <td class="py-3 px-4 align-top"><strong>Ekor Berita (Leg)</strong></td>
+           <td class="py-3 px-4">Antioksidan dalam pepaya, seperti likopen, juga dikatakan dapat menghambat pertumbuhan sel kanker dan mengurangi stres oksidatif, sehingga menurunkan risiko kanker. Karoten dalam pepaya juga ditemukan dapat menstimulasi uterus dan membantu mengatur kram menstruasi.</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+       <p class="text-xs opacity-70 mt-4">Sumber: <a href="https://food.detik.com/info-sehat/d-8235379/sarapan-pepaya-setiap-hari-ini-7-manfaat-yang-bakal-kamu-rasakan" target="_blank" rel="noopener noreferrer" class="example-link underline">food.detik.com</a></p>
+      </div>
+     </section><!-- Kaidah Kebahasaan Section -->
+     <section id="section-kaidah" class="content-section hidden fade-in">
+      <div class="rounded-2xl p-8 shadow-lg card-section mb-6">
+       <h2 class="font-heading text-2xl font-bold mb-4">Kaidah Kebahasaan Teks Berita</h2>
+       <p class="text-lg opacity-90 mb-4">Dalam menyampaikan informasi kepada masyarakat, sebuah berita perlu mematuhi <strong>kaidah kebahasaan</strong> yang berlaku. Ciri kebahasaan dalam teks berita umumnya tampak melalui penggunaan atau kalimat yang menunjukkan kekhasan gaya penulisan berita.</p>
+       <p class="text-lg opacity-90">Berikut adalah <strong>5 kaidah kebahasaan</strong> dalam teks berita:</p>
+      </div>
+      <div class="space-y-6"><!-- 1. Kata Baku -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 kaidah-icon">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+         </div>
+         <div class="flex-1">
+          <div class="flex items-center gap-2 mb-3"><span class="text-2xl font-bold kaidah-number">1</span>
+           <h3 class="font-heading text-xl font-bold">Penggunaan Kata Baku</h3>
+          </div>
+          <p class="opacity-80 leading-relaxed mb-3"><strong>Kata baku</strong> adalah kata yang penggunaannya mengikuti ejaan serta kaidah bahasa Indonesia yang benar. Dalam KBBI Daring Edisi VI, kata baku diartikan sebagai kata yang sesuai dengan standar bahasa Indonesia.</p>
+          <div class="rounded-lg p-4 kaidah-info mb-3">
+           <p class="text-sm font-semibold mb-2">🎯 Tujuan:</p>
+           <p class="text-sm opacity-90">Agar pembaca dapat memahami informasi dengan <strong>jelas dan tepat</strong>, baik secara lisan maupun tulisan.</p>
+          </div>
+          <div class="rounded-lg p-4 kaidah-example">
+           <p class="text-sm font-semibold mb-2">📝 Contoh:</p>
+           <div class="space-y-1 text-sm">
+            <p>✅ <strong>Baku:</strong> apotek, aktivitas, nasihat, standar, sistem</p>
+            <p>❌ <strong>Tidak Baku:</strong> apotik, aktifitas, nasehat, standart, sistim</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- 2. Kalimat Langsung -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 kaidah-icon">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+          </svg>
+         </div>
+         <div class="flex-1">
+          <div class="flex items-center gap-2 mb-3"><span class="text-2xl font-bold kaidah-number">2</span>
+           <h3 class="font-heading text-xl font-bold">Kalimat Langsung</h3>
+          </div>
+          <p class="opacity-80 leading-relaxed mb-3">Kalimat langsung sering digunakan dalam teks berita dan ditandai dengan penggunaan <strong>tanda petik ("...")</strong>. Berdasarkan EYD Daring Edisi V, tanda petik menunjukkan bahwa kalimat tersebut merupakan <strong>kutipan langsung</strong> dari ucapan, naskah, atau sumber tertulis lain.</p>
+          <div class="rounded-lg p-4 kaidah-info mb-3">
+           <p class="text-sm font-semibold mb-2">🎯 Fungsi:</p>
+           <p class="text-sm opacity-90">Menegaskan <strong>keaslian</strong> serta memperkuat <strong>aktualitas informasi</strong> dalam berita.</p>
+          </div>
+          <div class="rounded-lg p-4 kaidah-example">
+           <p class="text-sm font-semibold mb-2">📝 Contoh:</p>
+           <div class="space-y-2 text-sm">
+            <p class="opacity-90">"Kami akan terus berupaya meningkatkan kualitas pelayanan kepada masyarakat," ujar Kepala Dinas Pendidikan.</p>
+            <p class="opacity-90">Menteri Kesehatan menyatakan, "Vaksinasi masih menjadi langkah penting dalam menangani pandemi."</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- 3. Konjungsi Temporal -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 kaidah-icon">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+         <div class="flex-1">
+          <div class="flex items-center gap-2 mb-3"><span class="text-2xl font-bold kaidah-number">3</span>
+           <h3 class="font-heading text-xl font-bold">Konjungsi Temporal</h3>
+          </div>
+          <p class="opacity-80 leading-relaxed mb-3">Keaktualan suatu informasi dapat dikenali melalui penggunaan <strong>konjungsi temporal</strong>. Konjungsi merupakan kata penghubung antara dua satuan bahasa, sedangkan kata temporal berkaitan dengan waktu. Jadi, konjungsi temporal merupakan <strong>kata penghubung yang menyatakan hubungan waktu</strong> antara dua bagian kalimat.</p>
+          <div class="rounded-lg p-4 kaidah-example">
+           <p class="text-sm font-semibold mb-2">📝 Contoh Konjungsi Temporal:</p>
+           <div class="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm">
+            <div class="p-2 rounded temporal-badge">
+             ketika
+            </div>
+            <div class="p-2 rounded temporal-badge">
+             saat
+            </div>
+            <div class="p-2 rounded temporal-badge">
+             setelah
+            </div>
+            <div class="p-2 rounded temporal-badge">
+             sebelum
+            </div>
+            <div class="p-2 rounded temporal-badge">
+             sejak
+            </div>
+            <div class="p-2 rounded temporal-badge">
+             selama
+            </div>
+            <div class="p-2 rounded temporal-badge">
+             kemudian
+            </div>
+            <div class="p-2 rounded temporal-badge">
+             lalu
+            </div>
+            <div class="p-2 rounded temporal-badge">
+             sesudah
+            </div>
+           </div>
+           <p class="text-sm opacity-90 mt-3"><strong>Contoh kalimat:</strong> "Kejadian tersebut terjadi <em>ketika</em> warga sedang beraktivitas. <em>Setelah</em> mendapat laporan, petugas langsung menuju lokasi."</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- 4. Kata Keterangan/Adverbia -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 kaidah-icon">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+         </div>
+         <div class="flex-1">
+          <div class="flex items-center gap-2 mb-3"><span class="text-2xl font-bold kaidah-number">4</span>
+           <h3 class="font-heading text-xl font-bold">Kata Keterangan/Adverbia</h3>
+          </div>
+          <p class="opacity-80 leading-relaxed mb-3">Kata keterangan sering digunakan dalam teks berita untuk <strong>memperjelas peristiwa</strong> yang diberitakan. <strong>Adverbia</strong> merupakan kata yang berfungsi untuk memberikan keterangan tambahan pada kata kerja (verba), kata sifat (adjektiva), atau sesama kata keterangan.</p>
+          <div class="rounded-lg p-4 kaidah-example">
+           <p class="text-sm font-semibold mb-2">📝 Jenis-Jenis Adverbia:</p>
+           <div class="space-y-2 text-sm">
+            <div class="p-3 rounded adverbia-item">
+             <p class="font-semibold mb-1">🕐 Adverbia Waktu:</p>
+             <p class="opacity-90">kemarin, besok, sekarang, tadi, nanti</p>
+             <p class="text-xs opacity-70 mt-1"><em>Contoh: "Kejadian itu terjadi <strong>kemarin</strong> sore."</em></p>
+            </div>
+            <div class="p-3 rounded adverbia-item">
+             <p class="font-semibold mb-1">📍 Adverbia Tempat:</p>
+             <p class="opacity-90">di sini, di sana, ke mana, dari mana</p>
+             <p class="text-xs opacity-70 mt-1"><em>Contoh: "Korban dibawa <strong>ke rumah sakit</strong> terdekat."</em></p>
+            </div>
+            <div class="p-3 rounded adverbia-item">
+             <p class="font-semibold mb-1">🎯 Adverbia Cara:</p>
+             <p class="opacity-90">dengan cepat, secara tiba-tiba, dengan hati-hati</p>
+             <p class="text-xs opacity-70 mt-1"><em>Contoh: "Petugas bekerja <strong>dengan cepat</strong> memadamkan api."</em></p>
+            </div>
+            <div class="p-3 rounded adverbia-item">
+             <p class="font-semibold mb-1">📊 Adverbia Kuantitas:</p>
+             <p class="opacity-90">sangat, agak, lebih, kurang, paling</p>
+             <p class="text-xs opacity-70 mt-1"><em>Contoh: "Kondisi korban <strong>sangat</strong> kritis."</em></p>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- 5. Verba Pewarta -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0 kaidah-icon">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" />
+          </svg>
+         </div>
+         <div class="flex-1">
+          <div class="flex items-center gap-2 mb-3"><span class="text-2xl font-bold kaidah-number">5</span>
+           <h3 class="font-heading text-xl font-bold">Verba Pewarta</h3>
+          </div>
+          <p class="opacity-80 leading-relaxed mb-3"><strong>Verba pewarta</strong> merupakan salah satu unsur kaidah kebahasaan yang menjadi <strong>ciri khas</strong> dalam teks berita. Berdasarkan KBBI Daring Edisi VI, "verba" berarti kata kerja, sedangkan "warta" berarti berita atau kabar. Dengan demikian, verba pewarta dapat diartikan sebagai <strong>kata kerja yang berfungsi untuk menyampaikan atau mengabarkan suatu informasi</strong>.</p>
+          <div class="rounded-lg p-4 kaidah-example">
+           <p class="text-sm font-semibold mb-2">📝 Contoh Verba Pewarta:</p>
+           <div class="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm mb-3">
+            <div class="p-2 rounded verba-badge">
+             mengatakan
+            </div>
+            <div class="p-2 rounded verba-badge">
+             menyatakan
+            </div>
+            <div class="p-2 rounded verba-badge">
+             memberitakan
+            </div>
+            <div class="p-2 rounded verba-badge">
+             melaporkan
+            </div>
+            <div class="p-2 rounded verba-badge">
+             mengabarkan
+            </div>
+            <div class="p-2 rounded verba-badge">
+             menuturkan
+            </div>
+            <div class="p-2 rounded verba-badge">
+             menjelaskan
+            </div>
+            <div class="p-2 rounded verba-badge">
+             mengungkapkan
+            </div>
+            <div class="p-2 rounded verba-badge">
+             memaparkan
+            </div>
+           </div>
+           <p class="text-sm opacity-90"><strong>Contoh kalimat:</strong> Kepala Kepolisian <em>mengatakan</em> bahwa pihaknya masih melakukan penyelidikan. Saksi mata <em>menuturkan</em> kejadian tersebut berlangsung sangat cepat.</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Summary Box -->
+      <div class="rounded-2xl p-8 shadow-lg card-section mt-6">
+       <h3 class="font-heading text-xl font-bold mb-4 text-center">💡 Ringkasan Kaidah Kebahasaan</h3>
+       <div class="grid md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded summary-item">
+         <p class="font-semibold mb-1">1️⃣ Kata Baku</p>
+         <p class="opacity-80">Mengikuti ejaan dan kaidah bahasa Indonesia yang benar</p>
+        </div>
+        <div class="p-4 rounded summary-item">
+         <p class="font-semibold mb-1">2️⃣ Kalimat Langsung</p>
+         <p class="opacity-80">Menggunakan tanda petik untuk kutipan langsung</p>
+        </div>
+        <div class="p-4 rounded summary-item">
+         <p class="font-semibold mb-1">3️⃣ Konjungsi Temporal</p>
+         <p class="opacity-80">Kata penghubung yang menunjukkan hubungan waktu</p>
+        </div>
+        <div class="p-4 rounded summary-item">
+         <p class="font-semibold mb-1">4️⃣ Kata Keterangan</p>
+         <p class="opacity-80">Memberikan keterangan tambahan pada kata kerja/sifat</p>
+        </div>
+        <div class="p-4 rounded summary-item md:col-span-2">
+         <p class="font-semibold mb-1">5️⃣ Verba Pewarta</p>
+         <p class="opacity-80">Kata kerja untuk menyampaikan atau mengabarkan informasi</p>
+        </div>
+       </div>
+      </div><!-- Contoh Penerapan dalam Berita Nyata -->
+      <div class="rounded-2xl p-8 shadow-lg card-section mt-6">
+       <h3 class="font-heading text-xl font-bold mb-4">📰 Contoh Penerapan Kaidah Kebahasaan dalam Berita Nyata</h3>
+       <p class="text-sm opacity-80 mb-4">Berikut analisis penerapan kaidah kebahasaan dalam berita tentang gajah Sumatra yang mati akibat banjir di Aceh:</p><!-- Judul Berita -->
+       <div class="rounded-lg p-4 mb-4" style="background-color: rgba(59, 130, 246, 0.1); border-left: 4px solid #3b82f6;">
+        <p class="font-bold text-lg mb-2">Gajah Mati Terbawa Banjir, Pakar UGM Soroti Habitat Alami Tergusur Sawit</p>
+        <p class="text-sm opacity-70 italic">Sumber: inet.detik.com (3/12/2025)</p>
+       </div><!-- Tabel Analisis -->
+       <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+         <thead>
+          <tr class="border-b-2 table-header-row">
+           <th class="py-3 px-4 font-bold" style="width: 25%;">Kaidah Kebahasaan</th>
+           <th class="py-3 px-4 font-bold">Contoh dalam Berita</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4 align-top"><strong>1. Kata Baku</strong></td>
+           <td class="py-3 px-4"><p class="mb-2">Berita ini menggunakan kata-kata baku seperti:</p>
+            <ul class="list-disc list-inside space-y-1 opacity-90">
+             <li><strong>fauna</strong> (bukan: fona)</li>
+             <li><strong>fragmen</strong> dalam "terfragmentasi"</li>
+             <li><strong>infrastruktur</strong> (bukan: infra struktur)</li>
+             <li><strong>konservasi</strong> (bukan: konservazi)</li>
+             <li><strong>perladangan</strong> (sesuai EYD)</li>
+            </ul></td>
+          </tr>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4 align-top"><strong>2. Kalimat Langsung</strong></td>
+           <td class="py-3 px-4"><p class="mb-2">Berita mengutip pernyataan langsung narasumber dengan tanda petik:</p>
+            <div class="space-y-2 opacity-90">
+             <p>📌 <em>"Jadi, hilangnya habitat karena ulah manusia itu dengan sendirinya juga, flora dan faunanya juga ikut menjadi korban,"</em> <strong>jelasnya</strong> seperti dikutip dari situs resmi UGM.</p>
+             <p>📌 <em>"Padahal untuk seekor gajah itu perlu tempat untuk sosialisasi, berkumpul bersama dengan kelompok gajah..."</em> <strong>jelas Wisnu.</strong></p>
+             <p>📌 <em>"Nah, khusus untuk di Aceh ini mestinya ya segera dibuat ketentuan bahwa tidak boleh ada lagi pembukaan lahan untuk kelapa sawit,"</em> <strong>jelasnya.</strong></p>
+            </div></td>
+          </tr>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4 align-top"><strong>3. Konjungsi Temporal</strong></td>
+           <td class="py-3 px-4"><p class="mb-2">Berita menggunakan konjungsi temporal untuk menunjukkan urutan waktu:</p>
+            <ul class="list-disc list-inside space-y-1 opacity-90">
+             <li><strong>Kemudian:</strong> "Kemudian dia sudah memiliki jalur misalnya untuk mandi, mencari makan..."</li>
+             <li>Penggunaan kata keterangan waktu: <strong>Rabu (3/12/2025)</strong> menunjukkan kapan pernyataan dikutip</li>
+            </ul></td>
+          </tr>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4 align-top"><strong>4. Kata Keterangan (Adverbia)</strong></td>
+           <td class="py-3 px-4"><p class="mb-2">Berita menggunakan berbagai jenis adverbia:</p>
+            <div class="space-y-2 opacity-90">
+             <p><strong>🕐 Adverbia Waktu:</strong> "Rabu (3/12/2025)" - menunjukkan waktu publikasi</p>
+             <p><strong>📍 Adverbia Tempat:</strong> "di Kabupaten Pidie Jaya, Provinsi Aceh" - menunjukkan lokasi kejadian</p>
+             <p><strong>🎯 Adverbia Cara:</strong> "dengan sendirinya" - menjelaskan bagaimana sesuatu terjadi</p>
+             <p><strong>📊 Adverbia Kuantitas:</strong> "semakin terjepit", "semakin meningkat", "semakin menyusut" - menunjukkan tingkatan perubahan</p>
+            </div></td>
+          </tr>
+          <tr class="table-row">
+           <td class="py-3 px-4 align-top"><strong>5. Verba Pewarta</strong></td>
+           <td class="py-3 px-4"><p class="mb-2">Berita menggunakan verba pewarta untuk menyampaikan informasi dari narasumber:</p>
+            <ul class="list-disc list-inside space-y-1 opacity-90">
+             <li><strong>Menegaskan:</strong> "Prof. Dr. drh. Raden Wisnu Nurcahyo <em>menegaskan</em> bahwa hal tersebut menjadi perhatian..."</li>
+             <li><strong>Jelasnya:</strong> "Jadi, hilangnya habitat karena ulah manusia..." <em>jelasnya</em></li>
+             <li><strong>Jelas Wisnu:</strong> "Padahal untuk seekor gajah..." <em>jelas Wisnu</em></li>
+             <li><strong>Menilai:</strong> "Wisnu <em>menilai</em> bahwa untuk mencegah hal serupa..."</li>
+             <li><strong>Menurutnya:</strong> "<em>Menurutnya</em>, habitat paling baik terdapat di tanah Sumatra..."</li>
+             <li><strong>Pungkasnya:</strong> "Nah ini yang harus diingat..." <em>pungkasnya</em></li>
+            </ul></td>
+          </tr>
+         </tbody>
+        </table>
+       </div><!-- Kesimpulan Analisis -->
+       <div class="rounded-lg p-4 mt-4" style="background-color: rgba(100, 116, 139, 0.15);">
+        <p class="font-semibold mb-2">🎯 Kesimpulan Analisis:</p>
+        <p class="text-sm opacity-90 leading-relaxed">Berita ini menerapkan kelima kaidah kebahasaan teks berita dengan baik. Penggunaan kata baku memastikan informasi mudah dipahami, kalimat langsung memperkuat kredibilitas dengan kutipan narasumber ahli, konjungsi temporal membangun alur waktu peristiwa, kata keterangan memperjelas detail informasi, dan verba pewarta menunjukkan profesionalitas penyampaian berita dari sumber terpercaya (Pakar UGM).</p>
+       </div>
+      </div>
+     </section><!-- Langkah Menulis Section -->
+     <section id="section-langkah" class="content-section hidden fade-in">
+      <div class="rounded-2xl p-8 shadow-lg card-section mb-6">
+       <h2 class="font-heading text-2xl font-bold mb-4">Langkah-Langkah Menulis Teks Berita</h2>
+       <p class="text-lg opacity-90 mb-4">Dalam penulisan berita, terdapat beberapa tahapan yang perlu diperhatikan. Tahapan-tahapan ini membantu penulis menyusun teks berita yang baik, terstruktur, dan sesuai dengan kaidah penulisan yang berlaku.</p>
+       <p class="text-lg opacity-90">Menurut <strong>Subarna</strong> (dalam Maula et al., 2024), tahapan menulis teks berita terbagi menjadi <strong>lima langkah</strong> utama yang akan dijelaskan secara rinci di bawah ini.</p>
+      </div>
+      <div class="space-y-6"><!-- Langkah 1: Mencari Sumber Berita -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 langkah-number-circle"><span class="text-2xl font-bold">1</span>
+         </div>
+         <div class="flex-1">
+          <h3 class="font-heading text-xl font-bold mb-3">Mencari Sumber Berita</h3>
+          <p class="opacity-80 leading-relaxed mb-3">Mencari sumber berita berarti menentukan <strong>topik yang akan dijadikan bahan tulisan</strong>. Pilihlah topik yang relevan, menarik, serta memiliki nilai berita tinggi agar berita yang disusun dapat lebih mudah diterima dan diminati oleh pembaca.</p>
+          <div class="rounded-lg p-4 langkah-tip">
+           <p class="text-sm font-semibold mb-2">🔍 Tips Memilih Topik:</p>
+           <ul class="text-sm space-y-1 opacity-90">
+            <li>✓ Pilih peristiwa yang <strong>baru terjadi</strong> atau sedang hangat</li>
+            <li>✓ Pastikan topik <strong>relevan</strong> dengan kepentingan pembaca</li>
+            <li>✓ Pilih topik yang memiliki <strong>dampak signifikan</strong> bagi masyarakat</li>
+            <li>✓ Pertimbangkan <strong>keunikan</strong> atau keistimewaan peristiwa</li>
+           </ul>
+          </div>
+         </div>
+        </div>
+       </div><!-- Langkah 2: Mengumpulkan Fakta-Fakta -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 langkah-number-circle"><span class="text-2xl font-bold">2</span>
+         </div>
+         <div class="flex-1">
+          <h3 class="font-heading text-xl font-bold mb-3">Mengumpulkan Fakta-Fakta</h3>
+          <p class="opacity-80 leading-relaxed mb-3">Untuk memperoleh fakta yang diperlukan dalam penulisan berita, penulis perlu melakukan <strong>riset dan mengumpulkan informasi</strong>. Riset dilakukan guna mendapatkan data yang akurat dan relevan sesuai topik yang dipilih.</p>
+          <p class="opacity-80 leading-relaxed mb-3">Berbagai sumber dapat digunakan, seperti hasil wawancara, laporan, dokumen, maupun sumber lain yang mendukung.</p>
+          <div class="rounded-lg p-4 langkah-list mb-3">
+           <p class="text-sm font-semibold mb-3">📋 Panduan ADIKSAMBA (5W+1H):</p>
+           <p class="text-sm opacity-90 mb-3">Agar prosesnya lebih terarah, penulis dapat membuat daftar pertanyaan berdasarkan konsep ADIKSAMBA:</p>
+           <div class="space-y-2">
+            <div class="flex items-start gap-2 text-sm"><span class="font-bold opacity-90">a)</span>
+             <p class="opacity-90"><strong>Apa</strong> peristiwa yang terjadi?</p>
+            </div>
+            <div class="flex items-start gap-2 text-sm"><span class="font-bold opacity-90">b)</span>
+             <p class="opacity-90"><strong>Di mana</strong> peristiwa tersebut terjadi?</p>
+            </div>
+            <div class="flex items-start gap-2 text-sm"><span class="font-bold opacity-90">c)</span>
+             <p class="opacity-90"><strong>Kapan</strong> kejadian tersebut terjadi?</p>
+            </div>
+            <div class="flex items-start gap-2 text-sm"><span class="font-bold opacity-90">d)</span>
+             <p class="opacity-90"><strong>Siapa</strong> pelakunya?</p>
+            </div>
+            <div class="flex items-start gap-2 text-sm"><span class="font-bold opacity-90">e)</span>
+             <p class="opacity-90"><strong>Mengapa</strong> hal tersebut dapat terjadi?</p>
+            </div>
+            <div class="flex items-start gap-2 text-sm"><span class="font-bold opacity-90">f)</span>
+             <p class="opacity-90"><strong>Bagaimana</strong> runtutan kejadiannya?</p>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Langkah 3: Menulis Rancangan Berita -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 langkah-number-circle"><span class="text-2xl font-bold">3</span>
+         </div>
+         <div class="flex-1">
+          <h3 class="font-heading text-xl font-bold mb-3">Menulis Rancangan Berita</h3>
+          <p class="opacity-80 leading-relaxed mb-4">Penyusunan rancangan berita sangat penting agar penulis tetap fokus dalam menulis. Adapun langkah-langkah dalam membuat rancangan berita meliputi:</p>
+          <div class="space-y-3">
+           <div class="rounded-lg p-4 langkah-substep">
+            <div class="flex items-start gap-3"><span class="langkah-subletter text-xl font-bold">a)</span>
+             <div class="flex-1">
+              <h4 class="font-bold mb-1">Menulis Lead (Pembuka Berita)</h4>
+              <p class="text-sm opacity-80">Buat lead yang menarik dan mampu memikat perhatian pembaca. Lead harus memuat informasi penting secara singkat dan padat.</p>
+             </div>
+            </div>
+           </div>
+           <div class="rounded-lg p-4 langkah-substep">
+            <div class="flex items-start gap-3"><span class="langkah-subletter text-xl font-bold">b)</span>
+             <div class="flex-1">
+              <h4 class="font-bold mb-1">Menulis Tubuh Berita</h4>
+              <p class="text-sm opacity-80 mb-2">Bagian tubuh berita berisi pengembangan informasi secara lebih mendalam. Susun paragraf secara berurutan berdasarkan tingkat kepentingan informasi. Gunakan bahasa yang jelas, objektif, dan sesuai dengan kaidah jurnalistik.</p>
+             </div>
+            </div>
+           </div>
+           <div class="rounded-lg p-4 langkah-substep">
+            <div class="flex items-start gap-3"><span class="langkah-subletter text-xl font-bold">c)</span>
+             <div class="flex-1">
+              <h4 class="font-bold mb-1">Menyusun Kutipan</h4>
+              <p class="text-sm opacity-80">Tambahkan kutipan langsung dari narasumber yang relevan untuk memperkuat isi berita. Pastikan kutipan tersebut benar adanya dan memberikan perspektif yang beragam.</p>
+             </div>
+            </div>
+           </div>
+           <div class="rounded-lg p-4 langkah-substep">
+            <div class="flex items-start gap-3"><span class="langkah-subletter text-xl font-bold">d)</span>
+             <div class="flex-1">
+              <h4 class="font-bold mb-1">Menulis Penutup</h4>
+              <p class="text-sm opacity-80">Buat bagian penutup yang merangkum inti berita secara singkat dan menarik. Penutup harus memberikan kesimpulan yang jelas serta menutup berita dengan kesan yang kuat.</p>
+             </div>
+            </div>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Langkah 4: Penyuntingan dan Perbaikan -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 langkah-number-circle"><span class="text-2xl font-bold">4</span>
+         </div>
+         <div class="flex-1">
+          <h3 class="font-heading text-xl font-bold mb-3">Penyuntingan dan Perbaikan</h3>
+          <p class="opacity-80 leading-relaxed mb-3">Lakukan proses penyuntingan untuk meninjau kembali kesalahan tata bahasa, fakta, serta memastikan tulisan sudah jelas dan konsisten. Melakukan revisi secara berulang dapat membantu meningkatkan mutu dan ketepatan berita.</p>
+          <div class="rounded-lg p-4 langkah-tip">
+           <p class="text-sm font-semibold mb-2">✅ Checklist Penyuntingan:</p>
+           <ul class="text-sm space-y-1 opacity-90">
+            <li>□ Periksa <strong>ejaan dan tata bahasa</strong></li>
+            <li>□ Verifikasi <strong>keakuratan fakta</strong> dan data</li>
+            <li>□ Pastikan <strong>unsur 5W+1H</strong> sudah lengkap</li>
+            <li>□ Cek <strong>konsistensi</strong> penggunaan istilah</li>
+            <li>□ Pastikan <strong>kutipan</strong> ditulis dengan benar</li>
+            <li>□ Periksa <strong>alur logis</strong> antar paragraf</li>
+           </ul>
+          </div>
+         </div>
+        </div>
+       </div><!-- Langkah 5: Penyusunan Judul -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 langkah-number-circle"><span class="text-2xl font-bold">5</span>
+         </div>
+         <div class="flex-1">
+          <h3 class="font-heading text-xl font-bold mb-3">Penyusunan Judul</h3>
+          <p class="opacity-80 leading-relaxed mb-3">Pilih judul yang <strong>padat, informatif, dan menarik</strong> agar mampu memikat perhatian pembaca. Judul harus menggambarkan pokok isi berita dengan jelas.</p>
+          <div class="rounded-lg p-4 langkah-tip">
+           <p class="text-sm font-semibold mb-2">📝 Kriteria Judul Berita yang Baik:</p>
+           <ul class="text-sm space-y-1 opacity-90">
+            <li>✓ <strong>Singkat dan padat</strong> (idealnya 5-10 kata)</li>
+            <li>✓ <strong>Menarik perhatian</strong> pembaca</li>
+            <li>✓ <strong>Informatif</strong> dan mencerminkan isi berita</li>
+            <li>✓ Menggunakan <strong>kata-kata aktif</strong></li>
+            <li>✓ <strong>Tidak menyesatkan</strong> atau sensasional berlebihan</li>
+           </ul>
+          </div>
+         </div>
+        </div>
+       </div><!-- Langkah 6: Penelaahan Akhir -->
+       <div class="rounded-xl p-6 shadow-md card-hover feature-card">
+        <div class="flex items-start gap-4">
+         <div class="w-14 h-14 rounded-full flex items-center justify-center flex-shrink-0 langkah-number-circle"><span class="text-2xl font-bold">6</span>
+         </div>
+         <div class="flex-1">
+          <h3 class="font-heading text-xl font-bold mb-3">Penelaahan Akhir</h3>
+          <p class="opacity-80 leading-relaxed mb-3">Sebelum berita dipublikasikan, lakukan pemeriksaan menyeluruh terhadap teks untuk menjamin <strong>keakuratan dan kebenaran informasi</strong>, serta memperbaiki kesalahan kecil yang mungkin masih ada.</p>
+          <div class="rounded-lg p-4 langkah-tip">
+           <p class="text-sm font-semibold mb-2">🔎 Pemeriksaan Final:</p>
+           <ul class="text-sm space-y-1 opacity-90">
+            <li>✓ Baca ulang <strong>keseluruhan berita</strong> dari awal hingga akhir</li>
+            <li>✓ Pastikan <strong>tidak ada typo</strong> atau kesalahan ketik</li>
+            <li>✓ Verifikasi <strong>nama, tanggal, dan angka</strong></li>
+            <li>✓ Cek kembali <strong>kesesuaian judul</strong> dengan isi</li>
+            <li>✓ Pastikan berita siap untuk <strong>dipublikasikan</strong></li>
+           </ul>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Diagram Alur Penulisan Berita -->
+      <div class="rounded-2xl p-8 shadow-lg card-section mt-6">
+       <h3 class="font-heading text-xl font-bold mb-6 text-center">📝 Alur Penulisan Berita</h3>
+       <div class="max-w-2xl mx-auto">
+        <div class="space-y-3">
+         <div class="rounded-lg p-4 flow-box">
+          <div class="flex items-center gap-3">
+           <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 flow-number"><span class="font-bold">1</span>
+           </div>
+           <p class="font-semibold">Mencari Sumber Berita</p>
+          </div>
+         </div>
+         <div class="flex justify-center">
+          <svg class="w-6 h-6 flow-arrow-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+         </div>
+         <div class="rounded-lg p-4 flow-box">
+          <div class="flex items-center gap-3">
+           <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 flow-number"><span class="font-bold">2</span>
+           </div>
+           <p class="font-semibold">Mengumpulkan Fakta (5W+1H)</p>
+          </div>
+         </div>
+         <div class="flex justify-center">
+          <svg class="w-6 h-6 flow-arrow-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+         </div>
+         <div class="rounded-lg p-4 flow-box">
+          <div class="flex items-center gap-3">
+           <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 flow-number"><span class="font-bold">3</span>
+           </div>
+           <p class="font-semibold">Menulis Rancangan (Lead → Tubuh → Kutipan → Penutup)</p>
+          </div>
+         </div>
+         <div class="flex justify-center">
+          <svg class="w-6 h-6 flow-arrow-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+         </div>
+         <div class="rounded-lg p-4 flow-box">
+          <div class="flex items-center gap-3">
+           <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 flow-number"><span class="font-bold">4</span>
+           </div>
+           <p class="font-semibold">Penyuntingan dan Perbaikan</p>
+          </div>
+         </div>
+         <div class="flex justify-center">
+          <svg class="w-6 h-6 flow-arrow-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+         </div>
+         <div class="rounded-lg p-4 flow-box">
+          <div class="flex items-center gap-3">
+           <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 flow-number"><span class="font-bold">5</span>
+           </div>
+           <p class="font-semibold">Penyusunan Judul</p>
+          </div>
+         </div>
+         <div class="flex justify-center">
+          <svg class="w-6 h-6 flow-arrow-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+          </svg>
+         </div>
+         <div class="rounded-lg p-4 flow-box">
+          <div class="flex items-center gap-3">
+           <div class="w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 flow-number"><span class="font-bold">6</span>
+           </div>
+           <p class="font-semibold">Penelaahan Akhir</p>
+          </div>
+         </div>
+         <div class="flex justify-center">
+          <svg class="w-6 h-6 flow-arrow-icon" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+          </svg>
+         </div>
+         <div class="rounded-lg p-4 text-center flow-final">
+          <p class="font-bold text-lg">✨ Berita Siap Dipublikasikan!</p>
+         </div>
+        </div>
+       </div>
+      </div><!-- Poin Penting -->
+      <div class="rounded-2xl p-8 shadow-lg card-section mt-6">
+       <h3 class="font-heading text-xl font-bold mb-4 text-center">🎯 Poin Penting dalam Menulis Berita</h3>
+       <div class="grid md:grid-cols-2 gap-4">
+        <div class="p-4 rounded keypoint-item">
+         <p class="font-semibold mb-1">📌 Fokus pada Fakta</p>
+         <p class="text-sm opacity-80">Pastikan semua informasi yang ditulis berdasarkan fakta, bukan opini pribadi</p>
+        </div>
+        <div class="p-4 rounded keypoint-item">
+         <p class="font-semibold mb-1">📌 Bahasa Jelas dan Objektif</p>
+         <p class="text-sm opacity-80">Gunakan bahasa yang mudah dipahami dan hindari keberpihakan</p>
+        </div>
+        <div class="p-4 rounded keypoint-item">
+         <p class="font-semibold mb-1">📌 Informasi Aktual</p>
+         <p class="text-sm opacity-80">Sampaikan peristiwa yang baru terjadi atau masih relevan</p>
+        </div>
+        <div class="p-4 rounded keypoint-item">
+         <p class="font-semibold mb-1">📌 Lengkapi Unsur 5W+1H</p>
+         <p class="text-sm opacity-80">Pastikan semua unsur berita terjawab dengan jelas</p>
+        </div>
+       </div>
+      </div>
+     </section><!-- Contoh Berita Section -->
+     <section id="section-contoh" class="content-section hidden fade-in">
+      <div class="rounded-2xl p-8 shadow-lg card-section mb-6">
+       <h2 class="font-heading text-2xl font-bold mb-4">Contoh Teks Berita Lengkap</h2>
+       <p class="text-lg opacity-90 mb-4">Berikut adalah contoh teks berita yang menerapkan seluruh unsur dan struktur yang telah dipelajari. Perhatikan bagaimana berita ini memuat <strong>unsur 5W+1H</strong>, mengikuti <strong>struktur berita</strong>, dan menerapkan <strong>kaidah kebahasaan</strong> yang telah kita bahas.</p>
+      </div><!-- Artikel Berita Lengkap -->
+      <div class="rounded-2xl p-8 shadow-lg card-section mb-6"><!-- Judul -->
+       <div class="mb-6 pb-6 border-b" style="border-color: rgba(100, 116, 139, 0.3);">
+        <h3 class="font-heading text-3xl font-bold mb-3">Sarapan Pepaya Setiap Hari? Ini 7 Manfaat yang Bakal Kamu Rasakan</h3>
+        <p class="text-sm opacity-70">Sumber: <a href="https://food.detik.com/info-sehat/d-8235379/sarapan-pepaya-setiap-hari-ini-7-manfaat-yang-bakal-kamu-rasakan" target="_blank" rel="noopener noreferrer" class="example-link underline">food.detik.com</a> | 29 November 2025</p>
+       </div><!-- Lead/Teras Berita -->
+       <div class="mb-6">
+        <p class="text-lg leading-relaxed mb-4"><strong>Jakarta</strong> - Pepaya jadi salah satu buah populer untuk menu sarapan. Di balik tekstur dan rasa manisnya yang lembut, rutin sarapan pepaya bisa membawa manfaat sehat ini.</p>
+        <p class="text-lg leading-relaxed mb-4">Pepaya sudah lama dikenal sebagai buah tropis yang murah, segar, dan mudah ditemukan di mana saja. Rasanya yang manis, teksturnya lembut, dan kandungan nutrisinya yang melimpah membuat pepaya jadi pilihan ideal untuk mengawali hari.</p>
+        <p class="text-lg leading-relaxed mb-4">Menurut Departemen Pertanian Amerika Serikat (USDA), per 100 gram pepaya menawarkan 40-60 kalori, 88 g air, 10,82 g karbohidrat, 1,70 g serat makanan, 0,47 g protein, dan 0,26 g lemak total.</p>
+        <p class="text-lg leading-relaxed opacity-90">Berikut 7 manfaat rutin sarapan pepaya, seperti dikutip dari Times of India (29/11/2025):</p>
+       </div><!-- Tubuh Berita -->
+       <div class="space-y-6"><!-- Manfaat 1 -->
+        <div class="rounded-lg p-5" style="background-color: rgba(59, 130, 246, 0.08); border-left: 4px solid #3b82f6;">
+         <h4 class="font-bold text-xl mb-3">1. Melancarkan Pencernaan</h4>
+         <p class="leading-relaxed opacity-90">Salah satu keunggulan pepaya adalah kandungan enzim papain yang membantu memecah protein sehingga pencernaan bekerja lebih efisien. Pepaya juga tinggi serat dan mengandung banyak air, sehingga dapat mengurangi risiko sembelit serta membuat proses buang air besar lebih teratur. Bagi yang sering mengalami perut begah atau kembung, sarapan pepaya sangat membantu mengurangi ketidaknyamanan tersebut.</p>
+        </div><!-- Manfaat 2 -->
+        <div class="rounded-lg p-5" style="background-color: rgba(59, 130, 246, 0.08); border-left: 4px solid #3b82f6;">
+         <h4 class="font-bold text-xl mb-3">2. Kulit Lebih Cerah dan Sehat</h4>
+         <p class="leading-relaxed opacity-90">Pepaya merupakan sumber vitamin C. Kombinasi antioksidan ini dapat melawan radikal bebas, melindungi kulit dari kerusakan akibat sinar matahari, dan mendukung regenerasi kulit. Konsumsi rutin bisa membuat kulit tampak lebih cerah, lembap, dan membantu mengurangi tanda penuaan seperti garis halus.</p>
+        </div><!-- Manfaat 3 -->
+        <div class="rounded-lg p-5" style="background-color: rgba(59, 130, 246, 0.08); border-left: 4px solid #3b82f6;">
+         <h4 class="font-bold text-xl mb-3">3. Mendukung Penurunan Berat Badan</h4>
+         <p class="leading-relaxed opacity-90">Pepaya rendah kalori namun tinggi serat, cocok jadi santapan mereka yang ingin menjaga atau menurunkan berat badan. Serat membantu menahan rasa lapar lebih lama, sehingga mengurangi keinginan untuk ngemil setelah sarapan. Selain itu, pepaya juga membantu menjaga kadar gula darah tetap stabil karena tidak menyebabkan lonjakan gula yang drastis.</p>
+        </div><!-- Manfaat 4 -->
+        <div class="rounded-lg p-5" style="background-color: rgba(59, 130, 246, 0.08); border-left: 4px solid #3b82f6;">
+         <h4 class="font-bold text-xl mb-3">4. Menyehatkan Jantung</h4>
+         <p class="leading-relaxed opacity-90">Kandungan potasium, vitamin C, serat, dan antioksidan dalam pepaya turut mendukung kesehatan jantung. Potasium membantu mengontrol tekanan darah, sementara serat dapat mengurangi kadar kolesterol jahat. Antioksidannya juga bermanfaat untuk menekan peradangan yang bisa memicu penyakit jantung dalam jangka panjang.</p>
+        </div><!-- Manfaat 5 -->
+        <div class="rounded-lg p-5" style="background-color: rgba(59, 130, 246, 0.08); border-left: 4px solid #3b82f6;">
+         <h4 class="font-bold text-xl mb-3">5. Meningkatkan Imunitas Tubuh</h4>
+         <p class="leading-relaxed opacity-90">Satu mangkuk pepaya mengandung vitamin C dalam jumlah tinggi yang berperan penting untuk memperkuat sistem imun. Selain itu, pepaya memiliki sifat antimikroba yang membantu tubuh melawan infeksi. Mengonsumsi pepaya secara rutin bisa membuat tubuh lebih tahan terhadap penyakit, terutama saat musim pancaroba.</p>
+        </div><!-- Manfaat 6 -->
+        <div class="rounded-lg p-5" style="background-color: rgba(59, 130, 246, 0.08); border-left: 4px solid #3b82f6;">
+         <h4 class="font-bold text-xl mb-3">6. Mengurangi Peradangan dalam Tubuh</h4>
+         <p class="leading-relaxed opacity-90">Papain, chymopapain, dan karotenoid yang ada dalam pepaya memiliki sifat antiinflamasi. Jika sering mengalami nyeri sendi, pegal, atau kondisi peradangan lain, sarapan pepaya dapat membantu meredakannya secara alami. Inilah alasan pepaya sering direkomendasikan dalam pola makan antiinflamasi.</p>
+        </div><!-- Manfaat 7 -->
+        <div class="rounded-lg p-5" style="background-color: rgba(59, 130, 246, 0.08); border-left: 4px solid #3b82f6;">
+         <h4 class="font-bold text-xl mb-3">7. Mencegah Kanker</h4>
+         <p class="leading-relaxed opacity-90">Menurut sebuah studi yang dimuat National Library of Medicine's, biji pepaya (Carica papaya Linn) menawarkan sifat antikanker yang dapat menyembuhkan berbagai jenis kanker, seperti kanker hati dan prostat.</p>
+        </div>
+       </div><!-- Ekor Berita/Penutup -->
+       <div class="mt-6 pt-6 border-t" style="border-color: rgba(100, 116, 139, 0.3);">
+        <p class="text-lg leading-relaxed opacity-90">Antioksidan dalam pepaya, seperti likopen, juga dikatakan dapat menghambat pertumbuhan sel kanker dan mengurangi stres oksidatif, sehingga menurunkan risiko kanker. Karoten dalam pepaya juga ditemukan dapat menstimulasi uterus dan membantu mengatur kram menstruasi.</p>
+       </div>
+      </div><!-- Analisis Struktur Berita -->
+      <div class="rounded-2xl p-8 shadow-lg card-section mb-6">
+       <h3 class="font-heading text-xl font-bold mb-4">📊 Analisis Struktur Berita</h3>
+       <p class="text-sm opacity-80 mb-4">Mari kita identifikasi struktur berita dalam contoh di atas:</p>
+       <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm">
+         <thead>
+          <tr class="border-b-2 table-header-row">
+           <th class="py-3 px-4 font-bold" style="width: 25%;">Bagian Struktur</th>
+           <th class="py-3 px-4 font-bold">Identifikasi dalam Teks</th>
+          </tr>
+         </thead>
+         <tbody>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4 align-top"><strong>Judul Berita</strong></td>
+           <td class="py-3 px-4">"Sarapan Pepaya Setiap Hari? Ini 7 Manfaat yang Bakal Kamu Rasakan" - Judul yang menarik, informatif, dan mengundang rasa ingin tahu pembaca.</td>
+          </tr>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4 align-top"><strong>Teras Berita (Lead)</strong></td>
+           <td class="py-3 px-4">Paragraf pertama hingga ketiga yang menjelaskan bahwa pepaya populer untuk sarapan, memiliki manfaat kesehatan, dan menyebutkan kandungan nutrisinya menurut USDA.</td>
+          </tr>
+          <tr class="border-b table-row">
+           <td class="py-3 px-4 align-top"><strong>Tubuh Berita (Body)</strong></td>
+           <td class="py-3 px-4">Penjelasan detail 7 manfaat pepaya: melancarkan pencernaan, mencerahkan kulit, menurunkan berat badan, menyehatkan jantung, meningkatkan imunitas, mengurangi peradangan, dan mencegah kanker.</td>
+          </tr>
+          <tr class="table-row">
+           <td class="py-3 px-4 align-top"><strong>Ekor Berita (Leg)</strong></td>
+           <td class="py-3 px-4">Paragraf penutup yang memberikan informasi tambahan tentang likopen dan karoten dalam pepaya, serta manfaat lainnya untuk kesehatan.</td>
+          </tr>
+         </tbody>
+        </table>
+       </div>
+      </div><!-- Analisis Unsur 5W+1H -->
+      <div class="rounded-2xl p-8 shadow-lg card-section mb-6">
+       <h3 class="font-heading text-xl font-bold mb-4">🔍 Analisis Unsur 5W+1H</h3>
+       <p class="text-sm opacity-80 mb-4">Identifikasi unsur-unsur berita dalam contoh di atas:</p>
+       <div class="space-y-3">
+        <div class="rounded-lg p-4" style="background-color: rgba(59, 130, 246, 0.1);">
+         <p class="font-semibold mb-1">❓ What (Apa)</p>
+         <p class="text-sm opacity-90">Manfaat kesehatan dari rutin sarapan pepaya setiap hari.</p>
+        </div>
+        <div class="rounded-lg p-4" style="background-color: rgba(59, 130, 246, 0.1);">
+         <p class="font-semibold mb-1">👤 Who (Siapa)</p>
+         <p class="text-sm opacity-90">Informasi dari Times of India, didukung data dari Departemen Pertanian Amerika Serikat (USDA) dan studi dari National Library of Medicine.</p>
+        </div>
+        <div class="rounded-lg p-4" style="background-color: rgba(59, 130, 246, 0.1);">
+         <p class="font-semibold mb-1">📍 Where (Di mana)</p>
+         <p class="text-sm opacity-90">Jakarta (disebutkan di awal berita sebagai lokasi publikasi).</p>
+        </div>
+        <div class="rounded-lg p-4" style="background-color: rgba(59, 130, 246, 0.1);">
+         <p class="font-semibold mb-1">📅 When (Kapan)</p>
+         <p class="text-sm opacity-90">Informasi dikutip dari Times of India tanggal 29 November 2025.</p>
+        </div>
+        <div class="rounded-lg p-4" style="background-color: rgba(59, 130, 246, 0.1);">
+         <p class="font-semibold mb-1">❓ Why (Mengapa)</p>
+         <p class="text-sm opacity-90">Karena pepaya memiliki kandungan nutrisi yang melimpah (enzim papain, vitamin C, serat, antioksidan) yang memberikan berbagai manfaat kesehatan.</p>
+        </div>
+        <div class="rounded-lg p-4" style="background-color: rgba(59, 130, 246, 0.1);">
+         <p class="font-semibold mb-1">🔄 How (Bagaimana)</p>
+         <p class="text-sm opacity-90">Dengan mengonsumsi pepaya secara rutin saat sarapan, tubuh mendapatkan 7 manfaat: pencernaan lancar, kulit cerah, berat badan terjaga, jantung sehat, imunitas kuat, peradangan berkurang, dan risiko kanker menurun.</p>
+        </div>
+       </div>
+      </div><!-- Analisis Kaidah Kebahasaan -->
+      <div class="rounded-2xl p-8 shadow-lg card-section">
+       <h3 class="font-heading text-xl font-bold mb-4">📝 Analisis Kaidah Kebahasaan</h3>
+       <p class="text-sm opacity-80 mb-4">Contoh penerapan kaidah kebahasaan dalam berita ini:</p>
+       <div class="space-y-4"><!-- Kata Baku -->
+        <div class="rounded-lg p-4" style="background-color: rgba(100, 116, 139, 0.1);">
+         <p class="font-semibold mb-2">1️⃣ Kata Baku</p>
+         <p class="text-sm opacity-90 mb-2">Berita menggunakan kata-kata baku seperti:</p>
+         <ul class="text-sm space-y-1 opacity-80 ml-4">
+          <li>• <strong>protein</strong> (bukan: protien)</li>
+          <li>• <strong>sistem</strong> (bukan: sistim)</li>
+          <li>• <strong>aktivitas</strong> (tersirat dalam "mengawali hari")</li>
+          <li>• <strong>antioksidan</strong> (ejaan yang benar)</li>
+         </ul>
+        </div><!-- Kalimat Langsung -->
+        <div class="rounded-lg p-4" style="background-color: rgba(100, 116, 139, 0.1);">
+         <p class="font-semibold mb-2">2️⃣ Kalimat Langsung</p>
+         <p class="text-sm opacity-90">Mengutip sumber dengan menggunakan frasa "seperti dikutip dari Times of India" dan "Menurut Departemen Pertanian Amerika Serikat (USDA)" untuk memperkuat kredibilitas informasi.</p>
+        </div><!-- Konjungsi Temporal -->
+        <div class="rounded-lg p-4" style="background-color: rgba(100, 116, 139, 0.1);">
+         <p class="font-semibold mb-2">3️⃣ Konjungsi Temporal</p>
+         <p class="text-sm opacity-90 mb-2">Contoh penggunaan:</p>
+         <ul class="text-sm space-y-1 opacity-80 ml-4">
+          <li>• "Pepaya <strong>sudah lama</strong> dikenal sebagai buah tropis..."</li>
+          <li>• "...dapat memicu penyakit jantung dalam <strong>jangka panjang</strong>"</li>
+          <li>• "...<strong>terutama saat</strong> musim pancaroba"</li>
+         </ul>
+        </div><!-- Kata Keterangan -->
+        <div class="rounded-lg p-4" style="background-color: rgba(100, 116, 139, 0.1);">
+         <p class="font-semibold mb-2">4️⃣ Kata Keterangan (Adverbia)</p>
+         <p class="text-sm opacity-90 mb-2">Berbagai jenis adverbia digunakan:</p>
+         <ul class="text-sm space-y-1 opacity-80 ml-4">
+          <li>• <strong>Cara:</strong> "pencernaan bekerja lebih <em>efisien</em>", "meredakannya secara <em>alami</em>"</li>
+          <li>• <strong>Kuantitas:</strong> "<em>sangat</em> membantu", "<em>lebih</em> cerah"</li>
+          <li>• <strong>Waktu:</strong> "mengawali hari", "konsumsi <em>rutin</em>"</li>
+         </ul>
+        </div><!-- Verba Pewarta -->
+        <div class="rounded-lg p-4" style="background-color: rgba(100, 116, 139, 0.1);">
+         <p class="font-semibold mb-2">5️⃣ Verba Pewarta</p>
+         <p class="text-sm opacity-90 mb-2">Kata kerja untuk menyampaikan informasi:</p>
+         <ul class="text-sm space-y-1 opacity-80 ml-4">
+          <li>• "<strong>Menurut</strong> Departemen Pertanian Amerika Serikat..."</li>
+          <li>• "seperti <strong>dikutip</strong> dari Times of India..."</li>
+          <li>• "Menurut sebuah studi yang <strong>dimuat</strong> National Library of Medicine's..."</li>
+          <li>• "...juga <strong>dikatakan</strong> dapat menghambat..."</li>
+         </ul>
+        </div>
+       </div>
+      </div><!-- Kesimpulan -->
+      <div class="rounded-2xl p-6 shadow-lg mt-6" style="background-color: rgba(59, 130, 246, 0.15);">
+       <h3 class="font-heading text-lg font-bold mb-3">💡 Kesimpulan Analisis</h3>
+       <p class="text-sm leading-relaxed opacity-90">Contoh berita di atas menunjukkan penerapan yang baik dari seluruh elemen teks berita. Struktur berita tersusun lengkap dari judul hingga ekor berita, unsur 5W+1H terpenuhi dengan jelas, dan kaidah kebahasaan diterapkan secara konsisten. Berita ini juga bersifat faktual dengan mencantumkan sumber terpercaya (USDA, Times of India, National Library of Medicine) dan aktual karena membahas topik kesehatan yang relevan dengan kehidupan sehari-hari pembaca.</p>
+      </div>
+     </section>
+    </div>
+   </main><!-- Footer -->
+   <footer class="py-4 px-4 text-center footer-section">
+    <p class="opacity-70 mb-2">Materi Pembelajaran Bahasa Indonesia</p>
+    <p class="text-xs opacity-60 leading-relaxed max-w-3xl mx-auto">Sumber: Maula, A. I., Rati, C. R., Nirwana, S., Jannah, S. I., &amp; Amilia, F. (2024). <em>Pembelajaran teks berita bermuatan kearifan lokal Kelas XI</em>. In Literasi Nusantara Abadi Grup.</p>
+   </footer>
+  </div>
+  <script>
+    // Default configuration
+    const defaultConfig = {
+      main_title: 'Teks Berita',
+      subtitle: 'Materi Pembelajaran Bahasa Indonesia',
+      background_color: '#99BC85',
+      surface_color: '#ffffff',
+      text_color: '#2d3e2d',
+      primary_action: '#2d3e2d',
+      secondary_action: '#BFD8AF',
+      font_family: 'Poppins',
+      font_size: 16
+    };
+
+    // Apply colors to the page
+    function applyColors(config) {
+      const bg = config.background_color || defaultConfig.background_color;
+      const surface = config.surface_color || defaultConfig.surface_color;
+      const text = config.text_color || defaultConfig.text_color;
+      const primary = config.primary_action || defaultConfig.primary_action;
+      const secondary = config.secondary_action || defaultConfig.secondary_action;
+
+      // Background
+      document.getElementById('app-wrapper').style.backgroundColor = bg;
+      document.getElementById('app-wrapper').style.color = text;
+
+      // Header
+      document.getElementById('header-section').style.backgroundColor = bg;
+      document.getElementById('header-section').style.color = text;
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.style.backgroundColor = surface;
+        btn.style.color = text;
+      });
+
+      // Cards and sections
+      document.querySelectorAll('.card-section').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.color = text;
+      });
+
+      document.querySelectorAll('.feature-card').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.color = text;
+      });
+
+      document.querySelectorAll('.unsur-card').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.color = text;
+      });
+
+      // Highlight text
+      document.querySelectorAll('.highlight-text').forEach(el => {
+        el.style.backgroundColor = primary;
+        el.style.color = '#ffffff';
+      });
+
+      // Icon circles
+      document.querySelectorAll('.icon-circle').forEach(el => {
+        el.style.backgroundColor = primary + '20';
+        el.style.color = primary;
+      });
+
+      // Number circles
+      document.querySelectorAll('.number-circle').forEach(el => {
+        el.style.backgroundColor = primary;
+        el.style.color = '#ffffff';
+      });
+
+      // Unsur letters
+      document.querySelectorAll('.unsur-letter').forEach(el => {
+        el.style.color = primary;
+      });
+
+      // Struktur icons
+      document.querySelectorAll('.struktur-icon').forEach(el => {
+        el.style.backgroundColor = primary + '20';
+        el.style.color = primary;
+      });
+
+      // Struktur numbers
+      document.querySelectorAll('.struktur-number').forEach(el => {
+        el.style.color = primary;
+      });
+
+      // Lead info boxes
+      document.querySelectorAll('.lead-info').forEach(el => {
+        el.style.backgroundColor = secondary + '20';
+      });
+
+      // Diagram boxes
+      const diagramBox1 = document.querySelector('.diagram-box-1');
+      if (diagramBox1) {
+        diagramBox1.style.backgroundColor = primary + '20';
+        diagramBox1.style.borderLeft = `4px solid ${primary}`;
+      }
+      const diagramBox2 = document.querySelector('.diagram-box-2');
+      if (diagramBox2) {
+        diagramBox2.style.backgroundColor = primary + '15';
+        diagramBox2.style.borderLeft = `4px solid ${primary}`;
+      }
+      const diagramBox3 = document.querySelector('.diagram-box-3');
+      if (diagramBox3) {
+        diagramBox3.style.backgroundColor = primary + '10';
+        diagramBox3.style.borderLeft = `4px solid ${primary}`;
+      }
+      const diagramBox4 = document.querySelector('.diagram-box-4');
+      if (diagramBox4) {
+        diagramBox4.style.backgroundColor = secondary + '20';
+        diagramBox4.style.borderLeft = `4px solid ${secondary}`;
+      }
+
+      // Diagram arrows
+      document.querySelectorAll('.diagram-arrow').forEach(el => {
+        el.style.backgroundColor = primary;
+      });
+
+      // Kaidah icons
+      document.querySelectorAll('.kaidah-icon').forEach(el => {
+        el.style.backgroundColor = primary + '20';
+        el.style.color = primary;
+      });
+
+      // Kaidah numbers
+      document.querySelectorAll('.kaidah-number').forEach(el => {
+        el.style.color = primary;
+      });
+
+      // Kaidah info and example boxes
+      document.querySelectorAll('.kaidah-info').forEach(el => {
+        el.style.backgroundColor = primary + '15';
+      });
+
+      document.querySelectorAll('.kaidah-example').forEach(el => {
+        el.style.backgroundColor = secondary + '15';
+      });
+
+      // Temporal badges
+      document.querySelectorAll('.temporal-badge').forEach(el => {
+        el.style.backgroundColor = primary + '25';
+        el.style.color = text;
+        el.style.border = `1px solid ${primary}40`;
+      });
+
+      // Adverbia items
+      document.querySelectorAll('.adverbia-item').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.border = `1px solid ${secondary}40`;
+      });
+
+      // Verba badges
+      document.querySelectorAll('.verba-badge').forEach(el => {
+        el.style.backgroundColor = primary + '25';
+        el.style.color = text;
+        el.style.border = `1px solid ${primary}40`;
+      });
+
+      // Summary items
+      document.querySelectorAll('.summary-item').forEach(el => {
+        el.style.backgroundColor = primary + '10';
+        el.style.borderLeft = `3px solid ${primary}`;
+      });
+
+      // Langkah number circles
+      document.querySelectorAll('.langkah-number-circle').forEach(el => {
+        el.style.backgroundColor = primary;
+        el.style.color = '#ffffff';
+      });
+
+      // Langkah tips
+      document.querySelectorAll('.langkah-tip').forEach(el => {
+        el.style.backgroundColor = primary + '15';
+      });
+
+      // Langkah list
+      document.querySelectorAll('.langkah-list').forEach(el => {
+        el.style.backgroundColor = secondary + '15';
+      });
+
+      // Langkah substeps
+      document.querySelectorAll('.langkah-substep').forEach(el => {
+        el.style.backgroundColor = surface;
+        el.style.border = `1px solid ${secondary}40`;
+      });
+
+      // Langkah subletters
+      document.querySelectorAll('.langkah-subletter').forEach(el => {
+        el.style.color = primary;
+      });
+
+      // Flow numbers
+      document.querySelectorAll('.flow-number').forEach(el => {
+        el.style.backgroundColor = primary;
+        el.style.color = '#ffffff';
+      });
+
+      // Flow boxes
+      document.querySelectorAll('.flow-box').forEach(el => {
+        el.style.backgroundColor = primary + '15';
+        el.style.borderLeft = `4px solid ${primary}`;
+      });
+
+      // Flow arrow icons
+      document.querySelectorAll('.flow-arrow-icon').forEach(el => {
+        el.style.color = primary;
+      });
+
+      // Flow final
+      document.querySelectorAll('.flow-final').forEach(el => {
+        el.style.backgroundColor = primary;
+        el.style.color = '#ffffff';
+      });
+
+      // Keypoint items
+      document.querySelectorAll('.keypoint-item').forEach(el => {
+        el.style.backgroundColor = primary + '10';
+        el.style.borderLeft = `3px solid ${primary}`;
+      });
+
+      // Footer
+      document.querySelector('.footer-section').style.backgroundColor = bg;
+      document.querySelector('.footer-section').style.color = text;
+
+      // Example link
+      document.querySelectorAll('.example-link').forEach(el => {
+        el.style.color = primary;
+      });
+
+      // Table styling
+      document.querySelectorAll('.table-header-row').forEach(el => {
+        el.style.borderColor = primary;
+      });
+      document.querySelectorAll('.table-row').forEach(el => {
+        el.style.borderColor = secondary + '40';
+      });
+    }
+
+    // Apply fonts
+    function applyFonts(config) {
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      const fontStack = `${fontFamily}, Arial, sans-serif`;
+
+      document.body.style.fontFamily = fontStack;
+      document.body.style.fontSize = `${fontSize}px`;
+
+      document.querySelectorAll('.font-heading').forEach(el => {
+        el.style.fontFamily = `Poppins, ${fontFamily}, Arial, sans-serif`;
+      });
+    }
+
+    // Show section
+    function showSection(sectionId) {
+      document.querySelectorAll('.content-section').forEach(section => {
+        section.classList.add('hidden');
+      });
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('tab-active');
+        btn.style.opacity = '0.7';
+      });
+
+      const targetSection = document.getElementById('section-' + sectionId);
+      const targetTab = document.getElementById('tab-' + sectionId);
+
+      if (targetSection) {
+        targetSection.classList.remove('hidden');
+        targetSection.classList.add('fade-in');
+      }
+      if (targetTab) {
+        targetTab.classList.add('tab-active');
+        targetTab.style.opacity = '1';
+      }
+    }
+
+    // Toggle unsur detail
+    function toggleUnsur(element, type) {
+      const detail = element.querySelector('.unsur-detail');
+      if (detail) {
+        detail.classList.toggle('hidden');
+      }
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig: defaultConfig,
+        onConfigChange: async (config) => {
+          // Update text content
+          document.getElementById('main-title').textContent = config.main_title || defaultConfig.main_title;
+          document.getElementById('subtitle').textContent = config.subtitle || defaultConfig.subtitle;
+
+          // Apply colors and fonts
+          applyColors(config);
+          applyFonts(config);
+        },
+        mapToCapabilities: (config) => ({
+          recolorables: [
+            {
+              get: () => config.background_color || defaultConfig.background_color,
+              set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+            },
+            {
+              get: () => config.surface_color || defaultConfig.surface_color,
+              set: (value) => { config.surface_color = value; window.elementSdk.setConfig({ surface_color: value }); }
+            },
+            {
+              get: () => config.text_color || defaultConfig.text_color,
+              set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+            },
+            {
+              get: () => config.primary_action || defaultConfig.primary_action,
+              set: (value) => { config.primary_action = value; window.elementSdk.setConfig({ primary_action: value }); }
+            },
+            {
+              get: () => config.secondary_action || defaultConfig.secondary_action,
+              set: (value) => { config.secondary_action = value; window.elementSdk.setConfig({ secondary_action: value }); }
+            }
+          ],
+          borderables: [],
+          fontEditable: {
+            get: () => config.font_family || defaultConfig.font_family,
+            set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+          },
+          fontSizeable: {
+            get: () => config.font_size || defaultConfig.font_size,
+            set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+          }
+        }),
+        mapToEditPanelValues: (config) => new Map([
+          ['main_title', config.main_title || defaultConfig.main_title],
+          ['subtitle', config.subtitle || defaultConfig.subtitle]
+        ])
+      });
+    }
+
+    // Initial setup
+    document.addEventListener('DOMContentLoaded', () => {
+      applyColors(defaultConfig);
+      applyFonts(defaultConfig);
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9bd368ad86a0b5be',t:'MTc2ODI5MTc0MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
